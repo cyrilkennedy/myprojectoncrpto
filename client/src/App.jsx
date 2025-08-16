@@ -10,6 +10,7 @@ import { AuthModal } from "@/components/auth-modal.jsx";
 import Home from "@/pages/home.jsx";
 import Dashboard from "@/pages/dashboard";
 import Profile from "@/pages/profile.jsx";
+import About from "@/pages/about.jsx";
 import CryptoDetail from "@/pages/crypto-detail";
 import OrderConfirmation from "@/pages/order-confirmation";
 import BankDetails from "@/pages/bank-details";
@@ -27,6 +28,7 @@ function Router() {
           <Route path="/" component={Home} />
           <Route path="/dashboard" component={Dashboard} />
           <Route path="/profile" component={Profile} />
+          <Route path="/about" component={About} />
           <Route path="/crypto/:id" component={CryptoDetail} />
           <Route path="/order-confirmation" component={OrderConfirmation} />
           <Route path="/bank-details" component={BankDetails} />
