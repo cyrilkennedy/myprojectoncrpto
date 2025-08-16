@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { CryptoCard } from "@/components/crypto-card";
 import { AuthModal } from "@/components/auth-modal";
-import { cryptoData } from "@/lib/crypto-data";
+import { cryptoData } from "@/lib/crypto-data.js";
 import { useAuth } from "@/lib/auth-store";
 import { useToast } from "@/hooks/use-toast";
 import { Shield, TrendingUp, Headphones } from "lucide-react";
@@ -14,7 +14,7 @@ export default function Home() {
   const { isAuthenticated } = useAuth();
   const { toast } = useToast();
 
-  const handleCryptoClick = (cryptoId: string) => {
+  const handleCryptoClick = (cryptoId) => {
     if (!isAuthenticated) {
       setShowAuthModal(true);
       toast({

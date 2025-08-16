@@ -3,11 +3,7 @@ import { useAuth } from "@/lib/auth-store";
 import { Button } from "@/components/ui/button";
 import { Coins, User } from "lucide-react";
 
-interface NavigationProps {
-  onShowAuth: () => void;
-}
-
-export function Navigation({ onShowAuth }: NavigationProps) {
+export function Navigation({ onShowAuth }) {
   const { user, isAuthenticated, logout } = useAuth();
   const [location] = useLocation();
 

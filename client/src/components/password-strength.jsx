@@ -1,10 +1,6 @@
 import { useState, useEffect } from "react";
 
-interface PasswordStrengthProps {
-  password: string;
-}
-
-export function PasswordStrength({ password }: PasswordStrengthProps) {
+export function PasswordStrength({ password }) {
   const [strength, setStrength] = useState(0);
   const [strengthText, setStrengthText] = useState("Password strength");
 
@@ -28,7 +24,7 @@ export function PasswordStrength({ password }: PasswordStrengthProps) {
     }
   }, [password]);
 
-  const getBarColor = (index: number) => {
+  const getBarColor = (index) => {
     if (index >= strength) return 'bg-gray-200';
     
     if (strength <= 1) return 'bg-danger-500';

@@ -1,13 +1,4 @@
-export interface CryptoData {
-  id: string;
-  name: string;
-  symbol: string;
-  price: number;
-  change: number;
-  image: string;
-}
-
-export const cryptoData: CryptoData[] = [
+export const cryptoData = [
   {
     id: 'bitcoin',
     name: 'Bitcoin',

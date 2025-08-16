@@ -16,7 +16,7 @@ export default function Profile() {
     );
   }
 
-  const getRoleIcon = (role: string) => {
+  const getRoleIcon = (role) => {
     switch (role) {
       case 'business':
         return "🏢";
@@ -27,7 +27,7 @@ export default function Profile() {
     }
   };
 
-  const getRoleDisplay = (role: string) => {
+  const getRoleDisplay = (role) => {
     switch (role) {
       case 'business':
         return "Business Account";

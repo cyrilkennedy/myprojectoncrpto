@@ -1,11 +1,4 @@
-import { CryptoData } from "@/lib/crypto-data";
-
-interface CryptoCardProps {
-  crypto: CryptoData;
-  onClick: (cryptoId: string) => void;
-}
-
-export function CryptoCard({ crypto, onClick }: CryptoCardProps) {
+export function CryptoCard({ crypto, onClick }) {
   const isPositive = crypto.change >= 0;
 
   return (

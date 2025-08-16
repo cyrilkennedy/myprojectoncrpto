@@ -30,33 +30,24 @@ const signupSchema = z.object({
   path: ["confirmPassword"],
 });
 
-type LoginData = z.infer<typeof loginSchema>;
-type SignupData = z.infer<typeof signupSchema>;
-
-interface AuthModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  initialMode?: 'login' | 'signup';
-}
-
-export function AuthModal({ isOpen, onClose, initialMode = 'login' }: AuthModalProps) {
-  const [mode, setMode] = useState<'login' | 'signup'>(initialMode);
+export function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
+  const [mode, setMode] = useState(initialMode);
   const [password, setPassword] = useState("");
   const { login } = useAuth();
   const { toast } = useToast();
 
-  const loginForm = useForm<LoginData>({
+  const loginForm = useForm({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "" },
   });
 
-  const signupForm = useForm<SignupData>({
+  const signupForm = useForm({
     resolver: zodResolver(signupSchema),
     defaultValues: { name: "", email: "", password: "", confirmPassword: "", role: "" },
   });
 
   const loginMutation = useMutation({
-    mutationFn: async (data: LoginData) => {
+    mutationFn: async (data) => {
       const response = await apiRequest("POST", "/api/auth/login", data);
       return response.json();
     },
@@ -68,7 +59,7 @@ export function AuthModal({ isOpen, onClose, initialMode = 'login' }: AuthModalP
         description: "You have been signed in successfully.",
       });
     },
-    onError: (error: any) => {
+    onError: (error) => {
       toast({
         title: "Login failed",
         description: error.message || "Invalid email or password",
@@ -78,7 +69,7 @@ export function AuthModal({ isOpen, onClose, initialMode = 'login' }: AuthModalP
   });
 
   const signupMutation = useMutation({
-    mutationFn: async (data: Omit<SignupData, 'confirmPassword'>) => {
+    mutationFn: async (data) => {
       const response = await apiRequest("POST", "/api/auth/signup", data);
       return response.json();
     },
@@ -90,7 +81,7 @@ export function AuthModal({ isOpen, onClose, initialMode = 'login' }: AuthModalP
       setMode('login');
       signupForm.reset();
     },
-    onError: (error: any) => {
+    onError: (error) => {
       toast({
         title: "Signup failed",
         description: error.message || "Failed to create account",
@@ -99,11 +90,11 @@ export function AuthModal({ isOpen, onClose, initialMode = 'login' }: AuthModalP
     },
   });
 
-  const onLoginSubmit = (data: LoginData) => {
+  const onLoginSubmit = (data) => {
     loginMutation.mutate(data);
   };
 
-  const onSignupSubmit = (data: SignupData) => {
+  const onSignupSubmit = (data) => {
     const { confirmPassword, ...signupData } = data;
     signupMutation.mutate(signupData);
   };
