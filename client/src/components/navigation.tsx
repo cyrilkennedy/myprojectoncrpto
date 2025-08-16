@@ -54,13 +54,15 @@ export function Navigation({ onShowAuth }: NavigationProps) {
                   >
                     About
                   </a>
-                  <a 
-                    href="#" 
-                    className="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium"
+                  <Link 
+                    href="/profile"
+                    className={`px-3 py-2 text-sm font-medium transition-colors ${
+                      location === '/profile' ? 'text-primary-600' : 'text-gray-700 hover:text-primary-600'
+                    }`}
                     data-testid="nav-profile"
                   >
                     Profile
-                  </a>
+                  </Link>
                   <a 
                     href="#" 
                     className="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium"
